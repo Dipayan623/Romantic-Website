@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Like You ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      font-family:'Poppins',sans-serif;
+      background:
+      radial-gradient(circle at top left,#ff4d8d33,transparent 30%),
+      radial-gradient(circle at bottom right,#ff99cc22,transparent 30%),
+      linear-gradient(135deg,#050505,#13050f,#1f0717);
+      color:white;
+      position:relative;
+      padding:50px 20px;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6ea8;
+      animation:float linear infinite;
+      opacity:.4;
+      pointer-events:none;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main */
+
+    .container{
+      position:relative;
+      z-index:2;
+      max-width:1200px;
+      margin:auto;
+      text-align:center;
+    }
+
+    .title{
+      font-family:'Great Vibes',cursive;
+      font-size:5rem;
+      color:#ffb3d1;
+      margin-bottom:15px;
+      text-shadow:0 0 20px rgba(255,77,141,.8);
+      animation:fadeDown 1.5s ease;
+    }
+
+    .subtitle{
+      color:#f5dbe5;
+      margin-bottom:60px;
+      font-size:1.1rem;
+      opacity:.9;
+      animation:fadeDown 2s ease;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Cards */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      height:260px;
+      perspective:1000px;
+    }
+
+    .inner{
+      position:relative;
+      width:100%;
+      height:100%;
+      transition:transform .8s;
+      transform-style:preserve-3d;
+    }
+
+    .card:hover .inner{
+      transform:rotateY(180deg);
+    }
+
+    .front,
+    .back{
+      position:absolute;
+      width:100%;
+      height:100%;
+      border-radius:25px;
+      backface-visibility:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:25px;
+      text-align:center;
+    }
+
+    .front{
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(14px);
+      box-shadow:0 0 30px rgba(255,77,141,.12);
+      font-size:1.2rem;
+      color:#ffd3e3;
+    }
+
+    .back{
+      background:linear-gradient(135deg,#ff4d8d,#ff80ab);
+      transform:rotateY(180deg);
+      color:white;
+      font-size:1rem;
+      line-height:1.8rem;
+      box-shadow:0 0 35px rgba(255,77,141,.4);
+    }
+
+    /* Bottom */
+
+    .bottom{
+      margin-top:70px;
+    }
+
+    .message{
+      color:#ffd8e8;
+      font-size:1.1rem;
+      margin-bottom:30px;
+      line-height:2rem;
+    }
+
+    .btn{
+      padding:15px 38px;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:.4s;
+      background:linear-gradient(45deg,#ff4d8d,#ff80ab);
+      color:white;
+      box-shadow:0 0 25px rgba(255,77,141,.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 40px rgba(255,77,141,.8);
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:3.5rem;
+      }
+
+      .subtitle{
+        font-size:1rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+
+  <script>
+
+    for(let i=0;i<40;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+      heart.innerHTML='❤';
+
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(Math.random()*22+10)+'px';
+      heart.style.animationDuration=(Math.random()*10+5)+'s';
+      heart.style.opacity=Math.random();
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- Main Content -->
+
+  <div class="container">
+
+    <div class="title">
+      Why I Like You ❤️
+    </div>
+
+    <div class="subtitle">
+      hover over the cards because apparently loving you normally wasn't dramatic enough
+    </div>
+
+    <div class="grid">
+
+      <!-- Card 1 -->
+
+      <div class="card">
+        <div class="inner">
+
+          <div class="front">
+            Your Smile 😊
+          </div>
+
+          <div class="back">
+            Your smile genuinely ruins my ability to think properly.
+            Which honestly feels illegal.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+
+      <div class="card">
+        <div class="inner">
+
+          <div class="front">
+            Your Voice 🎧
+          </div>
+
+          <div class="back">
+            Somehow your voice can calm me down,
+            annoy me,
+            and make me miss you instantly.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+
+      <div class="card">
+        <div class="inner">
+
+          <div class="front">
+            The Way You Care 🌙
+          </div>
+
+          <div class="back">
+            Even your smallest efforts stay in my head for days.
+            You care more than you realize.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+
+      <div class="card">
+        <div class="inner">
+
+          <div class="front">
+            Your Chaos 😭
+          </div>
+
+          <div class="back">
+            You are simultaneously peaceful and absolute emotional damage.
+            Impressive honestly.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+
+      <div class="card">
+        <div class="inner">
+
+          <div class="front">
+            Your Presence ✨
+          </div>
+
+          <div class="back">
+            Some people enter a room.
+            You enter my entire mood.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+
+      <div class="card">
+        <div class="inner">
+
+          <div class="front">
+            Simply... You ❤️
+          </div>
+
+          <div class="back">
+            Honestly,
+            I could list a thousand reasons.
+            But somehow my favorite reason is just...
+            you.
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+
+    <div class="bottom">
+
+      <div class="message">
+        and the worst part?<br>
+        every single day somehow gives me new reasons.
+      </div>
+
+      <button class="btn" onclick="nextPage()">
+        Continue ❤️
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function nextPage(){
+
+      window.location.href = "timeline.html";
+
+    }
+
+  </script>
+
+</body>
+</html>

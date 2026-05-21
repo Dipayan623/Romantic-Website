@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left,#ff4d8d33,transparent 30%),
+      radial-gradient(circle at bottom right,#ff99cc22,transparent 30%),
+      linear-gradient(135deg,#040404,#12040d,#1f0717);
+      color:white;
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+      min-height:100vh;
+      position:relative;
+      padding:80px 20px;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6ea8;
+      animation:float linear infinite;
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main */
+
+    .container{
+      max-width:1000px;
+      margin:auto;
+      position:relative;
+      z-index:2;
+    }
+
+    .title{
+      text-align:center;
+      font-family:'Great Vibes',cursive;
+      font-size:5rem;
+      color:#ffb3d1;
+      margin-bottom:20px;
+      text-shadow:0 0 20px rgba(255,77,141,.7);
+      animation:fadeDown 1.5s ease;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#f5dbe5;
+      margin-bottom:80px;
+      opacity:.9;
+      animation:fadeDown 2s ease;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Timeline */
+
+    .timeline{
+      position:relative;
+      margin:auto;
+      padding:20px 0;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      width:4px;
+      height:100%;
+      background:linear-gradient(to bottom,#ff4d8d,#ff80ab);
+      border-radius:10px;
+      box-shadow:0 0 20px rgba(255,77,141,.6);
+    }
+
+    .item{
+      width:50%;
+      padding:20px 40px;
+      position:relative;
+      animation:fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .item:nth-child(even){
+      left:50%;
+    }
+
+    .content{
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(14px);
+      border-radius:25px;
+      padding:25px;
+      box-shadow:0 0 25px rgba(255,77,141,.12);
+      transition:.4s;
+    }
+
+    .content:hover{
+      transform:scale(1.03);
+      box-shadow:0 0 35px rgba(255,77,141,.3);
+    }
+
+    .date{
+      color:#ff9fc7;
+      font-size:.9rem;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .heading{
+      font-size:1.4rem;
+      margin-bottom:12px;
+      color:#ffd6e5;
+    }
+
+    .text{
+      line-height:1.8rem;
+      color:#f5dce6;
+      font-size:.98rem;
+    }
+
+    /* Circle */
+
+    .item::after{
+      content:'❤';
+      position:absolute;
+      top:30px;
+      width:45px;
+      height:45px;
+      background:#ff4d8d;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:1rem;
+      box-shadow:0 0 25px rgba(255,77,141,.8);
+    }
+
+    .item:nth-child(odd)::after{
+      right:-23px;
+    }
+
+    .item:nth-child(even)::after{
+      left:-23px;
+    }
+
+    /* Bottom */
+
+    .bottom{
+      text-align:center;
+      margin-top:80px;
+    }
+
+    .bottom-text{
+      color:#ffd7e7;
+      margin-bottom:30px;
+      line-height:2rem;
+      font-size:1.05rem;
+    }
+
+    .btn{
+      padding:15px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,#ff4d8d,#ff80ab);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:.4s;
+      box-shadow:0 0 25px rgba(255,77,141,.5);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 35px rgba(255,77,141,.8);
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      .timeline::before{
+        left:20px;
+      }
+
+      .item{
+        width:100%;
+        padding-left:70px;
+        padding-right:10px;
+        text-align:left !important;
+        left:0 !important;
+      }
+
+      .item::after{
+        left:-2px !important;
+      }
+
+      .title{
+        font-size:3.5rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+
+  <script>
+
+    for(let i=0;i<40;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+      heart.innerHTML='❤';
+
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(Math.random()*22+10)+'px';
+      heart.style.animationDuration=(Math.random()*10+5)+'s';
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- Main -->
+
+  <div class="container">
+
+    <div class="title">
+      Our Story ❤️
+    </div>
+
+    <div class="subtitle">
+      somehow everything started with one conversation
+    </div>
+
+    <div class="timeline">
+
+      <!-- 1 -->
+
+      <div class="item">
+        <div class="content">
+
+          <div class="date">
+            The Beginning ✨
+          </div>
+
+          <div class="heading">
+            When We First Met
+          </div>
+
+          <div class="text">
+            Funny how a completely normal day
+            somehow introduced me to someone
+            who would later become my favorite person.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2 -->
+
+      <div class="item">
+        <div class="content">
+
+          <div class="date">
+            The Late Night Era 🌙
+          </div>
+
+          <div class="heading">
+            Endless Conversations
+          </div>
+
+          <div class="text">
+            Those random late-night talks slowly became
+            the best part of my day.
+            Sleep lost. Worth it.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3 -->
+
+      <div class="item">
+        <div class="content">
+
+          <div class="date">
+            The Realization ❤️
+          </div>
+
+          <div class="heading">
+            Uh Oh...
+          </div>
+
+          <div class="text">
+            Somewhere between laughing,
+            overthinking,
+            caring too much,
+            and missing you randomly...
+            I realized I was completely gone.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4 -->
+
+      <div class="item">
+        <div class="content">
+
+          <div class="date">
+            The Attachment 😭
+          </div>
+
+          <div class="heading">
+            You Became Home
+          </div>
+
+          <div class="text">
+            Your messages became comfort.
+            Your presence became peace.
+            And suddenly,
+            my days felt incomplete without you.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 5 -->
+
+      <div class="item">
+        <div class="content">
+
+          <div class="date">
+            Right Now 💌
+          </div>
+
+          <div class="heading">
+            This Moment
+          </div>
+
+          <div class="text">
+            And now here I am...
+            making an entire website
+            because normal love apparently wasn't enough.
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+
+    <div class="bottom">
+
+      <div class="bottom-text">
+        every memory with you somehow becomes my favorite one
+      </div>
+
+      <button class="btn" onclick="nextPage()">
+        One More Thing ❤️
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function nextPage(){
+
+      window.location.href = "doyouloveme.html";
+
+    }
+
+  </script>
+
+</body>
+</html>

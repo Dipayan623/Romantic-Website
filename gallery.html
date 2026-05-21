@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Memories ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      font-family:'Poppins',sans-serif;
+      background:
+      radial-gradient(circle at top left,#ff4d8d33,transparent 30%),
+      radial-gradient(circle at bottom right,#ff99cc22,transparent 30%),
+      linear-gradient(135deg,#050505,#12040d,#1d0714);
+      color:white;
+      position:relative;
+      padding:70px 20px;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6ea8;
+      animation:float linear infinite;
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main */
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      position:relative;
+      z-index:2;
+      text-align:center;
+    }
+
+    .title{
+      font-family:'Great Vibes',cursive;
+      font-size:5rem;
+      color:#ffb3d1;
+      margin-bottom:15px;
+      text-shadow:0 0 20px rgba(255,77,141,.8);
+      animation:fadeDown 1.5s ease;
+    }
+
+    .subtitle{
+      color:#f5dce6;
+      margin-bottom:60px;
+      opacity:.9;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Gallery */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      position:relative;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(15px);
+      border-radius:25px;
+      overflow:hidden;
+      transition:.5s;
+      box-shadow:0 0 25px rgba(255,77,141,.12);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) rotate(-1deg);
+      box-shadow:0 0 40px rgba(255,77,141,.35);
+    }
+
+    .image{
+      width:100%;
+      height:320px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.6s;
+    }
+
+    .card:hover img{
+      transform:scale(1.08);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+    }
+
+    .content{
+      padding:22px;
+      text-align:left;
+    }
+
+    .memory-title{
+      color:#ffd3e4;
+      font-size:1.2rem;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .memory-text{
+      color:#f5dce6;
+      line-height:1.8rem;
+      font-size:.96rem;
+    }
+
+    /* Hidden Message */
+
+    .secret-btn{
+      margin-top:60px;
+      padding:14px 34px;
+      border:none;
+      border-radius:50px;
+      background:rgba(255,255,255,.08);
+      color:#ffd6e5;
+      border:1px solid rgba(255,255,255,.1);
+      cursor:pointer;
+      transition:.4s;
+    }
+
+    .secret-btn:hover{
+      transform:scale(1.08);
+      background:rgba(255,255,255,.15);
+    }
+
+    .secret{
+      margin-top:30px;
+      color:#ffd6e5;
+      opacity:0;
+      transform:translateY(20px);
+      transition:1s;
+      line-height:2rem;
+    }
+
+    .secret.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Bottom */
+
+    .bottom{
+      margin-top:70px;
+    }
+
+    .btn{
+      padding:15px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,#ff4d8d,#ff80ab);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:.4s;
+      box-shadow:0 0 25px rgba(255,77,141,.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 40px rgba(255,77,141,.8);
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:3.5rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+
+  <script>
+
+    for(let i=0;i<40;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+      heart.innerHTML='❤';
+
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(Math.random()*22+10)+'px';
+      heart.style.animationDuration=(Math.random()*10+5)+'s';
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- Main -->
+
+  <div class="container">
+
+    <div class="title">
+      Our Memories ❤️
+    </div>
+
+    <div class="subtitle">
+      tiny moments. giant feelings.
+    </div>
+
+    <!-- Gallery -->
+
+    <div class="gallery">
+
+      <!-- Card 1 -->
+
+      <div class="card">
+
+        <div class="image">
+
+          <!-- Replace image path -->
+
+          <img src="Dipa.jpg" alt="memory">
+
+          <div class="overlay"></div>
+
+        </div>
+
+        <div class="content">
+
+          <div class="memory-title">
+            That One Picture ✨
+          </div>
+
+          <div class="memory-text">
+            i still stare at this way longer than a normal human should.
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 2 -->
+
+      <div class="card">
+
+        <div class="image">
+
+          <img src="Dipa.jpg" alt="memory">
+
+          <div class="overlay"></div>
+
+        </div>
+
+        <div class="content">
+
+          <div class="memory-title">
+            My Favorite Smile ❤️
+          </div>
+
+          <div class="memory-text">
+            still unfair that someone is allowed to look this cute naturally.
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 3 -->
+
+      <div class="card">
+
+        <div class="image">
+
+          <img src="Dipa.jpg" alt="memory">
+
+          <div class="overlay"></div>
+
+        </div>
+
+        <div class="content">
+
+          <div class="memory-title">
+            The Moment I Knew 😭
+          </div>
+
+          <div class="memory-text">
+            somewhere around this moment...
+            i realized i was completely done for.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Secret -->
+
+    <button class="secret-btn" onclick="showSecret()">
+      click for a secret 🌙
+    </button>
+
+    <div class="secret" id="secret">
+      sometimes i randomly go through our chats
+      just to relive moments with you again.
+      <br><br>
+      yeah.
+      i’m THAT gone.
+    </div>
+
+    <!-- Bottom -->
+
+    <div class="bottom">
+
+      <button class="btn" onclick="nextPage()">
+        Final Page ❤️
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showSecret(){
+
+      document.getElementById("secret").classList.add("show");
+
+    }
+
+    function nextPage(){
+
+      window.location.href = "final.html";
+
+    }
+
+  </script>
+
+</body>
+</html>

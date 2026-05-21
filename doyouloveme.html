@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Do You Love Me? ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      overflow:hidden;
+      font-family:'Poppins',sans-serif;
+      background:
+      radial-gradient(circle at top left,#ff4d8d33,transparent 30%),
+      radial-gradient(circle at bottom right,#ff99cc22,transparent 30%),
+      linear-gradient(135deg,#050505,#12040d,#1d0714);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      color:white;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6ea8;
+      animation:float linear infinite;
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main Box */
+
+    .box{
+      position:relative;
+      z-index:2;
+      width:90%;
+      max-width:750px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(18px);
+      border-radius:35px;
+      padding:60px 40px;
+      text-align:center;
+      box-shadow:0 0 50px rgba(255,77,141,.2);
+      animation:fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      font-family:'Great Vibes',cursive;
+      font-size:5rem;
+      color:#ff9fc7;
+      margin-bottom:20px;
+      text-shadow:0 0 20px rgba(255,77,141,.8);
+    }
+
+    .emoji{
+      font-size:4rem;
+      margin-bottom:25px;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.12);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    p{
+      color:#f5dce6;
+      line-height:2rem;
+      margin-bottom:40px;
+      font-size:1.08rem;
+    }
+
+    /* Button Area */
+
+    .buttons{
+      position:relative;
+      width:100%;
+      height:320px;
+      margin-top:20px;
+    }
+
+    .btn{
+      position:absolute;
+      padding:16px 38px;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:.25s ease;
+    }
+
+    /* YES */
+
+    .yes-btn{
+      background:linear-gradient(45deg,#ff4d8d,#ff80ab);
+      color:white;
+      left:50%;
+      top:200px;
+      transform:translateX(-50%);
+      box-shadow:0 0 25px rgba(255,77,141,.5);
+    }
+
+    .yes-btn:hover{
+      transform:translateX(-50%) scale(1.08);
+      box-shadow:0 0 40px rgba(255,77,141,.8);
+    }
+
+    /* NO */
+
+    .no-btn{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.1);
+      color:#ffd6e5;
+      left:65%;
+      top:80px;
+    }
+
+    /* Success Screen */
+
+    .success{
+      position:fixed;
+      inset:0;
+      background:
+      linear-gradient(135deg,#ff4d8d,#ff80ab,#ffb3d1);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:100;
+      opacity:0;
+      pointer-events:none;
+      transition:1s;
+      text-align:center;
+      padding:20px;
+    }
+
+    .success.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .success h2{
+      font-family:'Great Vibes',cursive;
+      font-size:5rem;
+      color:white;
+      margin-bottom:20px;
+      text-shadow:0 0 20px rgba(255,255,255,.5);
+    }
+
+    .success p{
+      color:white;
+      font-size:1.2rem;
+      line-height:2rem;
+      max-width:700px;
+    }
+
+    .continue-btn{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff4d8d;
+      font-weight:600;
+      cursor:pointer;
+      transition:.4s;
+    }
+
+    .continue-btn:hover{
+      transform:scale(1.08);
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      h1{
+        font-size:3.5rem;
+      }
+
+      .box{
+        padding:40px 20px;
+      }
+
+      .buttons{
+        height:280px;
+      }
+
+      .yes-btn{
+        top:190px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+
+  <script>
+
+    for(let i=0;i<45;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+      heart.innerHTML='❤';
+
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(Math.random()*22+10)+'px';
+      heart.style.animationDuration=(Math.random()*10+5)+'s';
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- Main -->
+
+  <div class="box">
+
+    <h1>
+      Do You Love Me?
+    </h1>
+
+    <div class="emoji">
+      ❤️
+    </div>
+
+    <p>
+      choose carefully.<br>
+      one of these buttons fears commitment.
+    </p>
+
+    <!-- Buttons -->
+
+    <div class="buttons" id="buttonArea">
+
+      <button class="btn yes-btn" onclick="showLove()">
+        YES ❤️
+      </button>
+
+      <button class="btn no-btn" id="noBtn">
+        NO 😈
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Success Screen -->
+
+  <div class="success" id="success">
+
+    <h2>
+      I KNEW IT 😭❤️
+    </h2>
+
+    <p>
+      congratulations.<br>
+      you are now officially trapped inside my heart forever.
+    </p>
+
+    <button class="continue-btn" onclick="nextPage()">
+      Continue ❤️
+    </button>
+
+  </div>
+
+  <script>
+
+    const noBtn = document.getElementById("noBtn");
+    const buttonArea = document.getElementById("buttonArea");
+
+    const texts = [
+      "Really? 😭",
+      "Nope 😈",
+      "Try Again 👀",
+      "Wrong Answer 💔",
+      "Impossible 😂",
+      "Nice Try 😭"
+    ];
+
+    // Move button only INSIDE button area
+
+    noBtn.addEventListener("mouseenter", moveButton);
+
+    function moveButton(){
+
+      const areaWidth = buttonArea.clientWidth;
+      const areaHeight = buttonArea.clientHeight;
+
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = areaWidth - btnWidth - 10;
+      const maxY = areaHeight - btnHeight - 10;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      noBtn.innerHTML =
+        texts[Math.floor(Math.random() * texts.length)];
+
+    }
+
+    // Success Screen
+
+    function showLove(){
+
+      document.getElementById("success").classList.add("show");
+
+      createHearts();
+
+    }
+
+    // Heart Explosion
+
+    function createHearts(){
+
+      for(let i=0;i<80;i++){
+
+        const heart=document.createElement("div");
+
+        heart.innerHTML="❤";
+
+        heart.style.position="fixed";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.fontSize=(Math.random()*25+10)+"px";
+        heart.style.color="white";
+        heart.style.pointerEvents="none";
+        heart.style.zIndex="999";
+
+        document.body.appendChild(heart);
+
+        const x=(Math.random()-0.5)*1200;
+        const y=(Math.random()-0.5)*1200;
+
+        heart.animate([
+          {
+            transform:"translate(0,0) scale(1)",
+            opacity:1
+          },
+          {
+            transform:`translate(${x}px,${y}px) scale(0)`,
+            opacity:0
+          }
+        ],{
+          duration:3000,
+          easing:"ease-out"
+        });
+
+        setTimeout(()=>{
+          heart.remove();
+        },3000);
+
+      }
+
+    }
+
+    function nextPage(){
+
+      window.location.href = "gallery.html";
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forever You ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      overflow-y:auto;
+      font-family:'Poppins',sans-serif;
+      background:
+      radial-gradient(circle at top left,#ff4d8d33,transparent 30%),
+      radial-gradient(circle at bottom right,#ff99cc22,transparent 30%),
+      linear-gradient(135deg,#030303,#12040d,#1d0714);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      color:white;
+      padding:40px 0;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6ea8;
+      animation:float linear infinite;
+      opacity:.35;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Stars */
+
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      border-radius:50%;
+      opacity:.6;
+      animation:twinkle 2s infinite alternate;
+      z-index:0;
+    }
+
+    @keyframes twinkle{
+      from{
+        opacity:.2;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    /* Main Box */
+
+    .box{
+      position:relative;
+      z-index:2;
+      width:90%;
+      max-width:850px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(18px);
+      border-radius:35px;
+      padding:70px 50px;
+      text-align:center;
+      box-shadow:0 0 50px rgba(255,77,141,.2);
+      animation:fadeIn 2s ease;
+      margin:40px 0;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      font-family:'Great Vibes',cursive;
+      font-size:5.5rem;
+      color:#ffb3d1;
+      margin-bottom:25px;
+      text-shadow:0 0 20px rgba(255,77,141,.8);
+    }
+
+    .message{
+      color:#f5dce6;
+      line-height:2.3rem;
+      font-size:1.15rem;
+      max-width:700px;
+      margin:auto;
+      opacity:0;
+      animation:showText 3s forwards;
+      animation-delay:1s;
+    }
+
+    @keyframes showText{
+      to{
+        opacity:1;
+      }
+    }
+
+    .highlight{
+      color:#ffb3d1;
+      font-weight:600;
+    }
+
+    /* Button */
+
+    .btn{
+      margin-top:45px;
+      padding:16px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,#ff4d8d,#ff80ab);
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 25px rgba(255,77,141,.5);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 40px rgba(255,77,141,.9);
+    }
+
+    /* Hidden Ending */
+
+    .ending{
+      margin-top:35px;
+      color:#ffd7e7;
+      opacity:0;
+      transform:translateY(20px);
+      transition:1s;
+      line-height:2rem;
+      font-size:1.05rem;
+    }
+
+    .ending.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Footer */
+
+    .footer{
+      margin-top:40px;
+      color:#ffbdd7;
+      opacity:.7;
+      font-size:.9rem;
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      body{
+        padding:20px 0;
+      }
+
+      h1{
+        font-size:3.8rem;
+      }
+
+      .box{
+        padding:40px 20px;
+        margin:20px 0;
+      }
+
+      .message{
+        font-size:1rem;
+        line-height:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+
+  <script>
+
+    for(let i=0;i<45;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+      heart.innerHTML='❤';
+
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(Math.random()*22+10)+'px';
+      heart.style.animationDuration=(Math.random()*10+5)+'s';
+
+      document.body.appendChild(heart);
+
+    }
+
+    /* Stars */
+
+    for(let i=0;i<100;i++){
+
+      const star=document.createElement('div');
+
+      star.classList.add('star');
+
+      star.style.left=Math.random()*100+'vw';
+      star.style.top=Math.random()*100+'vh';
+
+      star.style.animationDuration=(Math.random()*3+1)+'s';
+
+      document.body.appendChild(star);
+
+    }
+
+  </script>
+
+  <!-- Main Content -->
+
+  <div class="box">
+
+    <h1>
+      Forever You ❤️
+    </h1>
+
+    <div class="message">
+
+      If you reached this page...
+
+      then you just walked through a small little universe
+      built entirely from my feelings for you.
+
+      <br><br>
+
+      And honestly...
+
+      even after all these pages,
+      all these words,
+      all these animations...
+
+      my favorite thing here
+      is still <span class="highlight">you.</span>
+
+      <br><br>
+
+      Thank you for being my comfort,
+      my happiness,
+      my peace,
+      and the person who unknowingly made my life softer.
+
+      <br><br>
+
+      I don’t know what the future looks like.
+
+      But I know I want you in it.
+
+      <br><br>
+
+      Through every stupid joke,
+      every random conversation,
+      every little moment...
+
+      you slowly became someone
+      I genuinely cannot imagine losing.
+
+    </div>
+
+    <button class="btn" id="finalBtn">
+      One Last Click ❤️
+    </button>
+
+    <div class="ending" id="ending">
+
+      no matter where life goes...
+
+      i think a part of me
+      will always belong to you.
+
+      <br><br>
+
+      and if someday you ever feel unloved,
+      unread,
+      unseen,
+      or unimportant...
+
+      come back to this website.
+
+      because somewhere in this world,
+      there is someone
+      who made all of this
+      just to see you smile.
+
+      <br><br>
+
+      now come here.
+
+      you deserve the biggest hug ever.
+
+      🫂❤️
+
+    </div>
+
+    <div class="footer">
+      made with love, sleep deprivation, and dangerous levels of attachment
+    </div>
+
+  </div>
+
+  <script>
+
+    const finalBtn = document.getElementById("finalBtn");
+
+    finalBtn.addEventListener("click", function(){
+
+      document.getElementById("ending").classList.add("show");
+
+      createExplosion();
+
+    });
+
+    function createExplosion(){
+
+      for(let i=0;i<80;i++){
+
+        const heart=document.createElement("div");
+
+        heart.innerHTML="❤";
+
+        heart.style.position="fixed";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.fontSize=(Math.random()*25+10)+"px";
+        heart.style.color="#fff";
+        heart.style.pointerEvents="none";
+        heart.style.zIndex="999";
+
+        document.body.appendChild(heart);
+
+        const x=(Math.random()-0.5)*1200;
+        const y=(Math.random()-0.5)*1200;
+
+        heart.animate([
+          {
+            transform:"translate(0,0) scale(1)",
+            opacity:1
+          },
+          {
+            transform:`translate(${x}px,${y}px) scale(0)`,
+            opacity:0
+          }
+        ],{
+          duration:3000,
+          easing:"ease-out"
+        });
+
+        setTimeout(()=>{
+          heart.remove();
+        },3000);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

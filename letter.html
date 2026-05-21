@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter For You ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:
+      radial-gradient(circle at top left,#ff4d8d33,transparent 30%),
+      radial-gradient(circle at bottom right,#ff99cc22,transparent 30%),
+      linear-gradient(135deg,#050505,#12040e,#1d0714);
+      min-height:100vh;
+      overflow-x:hidden;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+      position:relative;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6ea8;
+      animation:float linear infinite;
+      opacity:.4;
+      pointer-events:none;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main Card */
+
+    .letter-box{
+      width:100%;
+      max-width:900px;
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(16px);
+      border-radius:30px;
+      padding:60px;
+      box-shadow:0 0 40px rgba(255,77,141,0.2);
+      position:relative;
+      overflow:hidden;
+      animation:fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .title{
+      font-family:'Great Vibes',cursive;
+      font-size:4.5rem;
+      text-align:center;
+      margin-bottom:40px;
+      color:#ffb3d1;
+      text-shadow:0 0 20px rgba(255,77,141,0.8);
+    }
+
+    .letter{
+      font-size:1.15rem;
+      line-height:2.2rem;
+      color:#f8dfe8;
+      min-height:300px;
+      white-space:pre-wrap;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:2px;
+      background:#ff9fc7;
+      margin-left:4px;
+      animation:blink .8s infinite;
+      height:24px;
+      vertical-align:middle;
+    }
+
+    @keyframes blink{
+      50%{
+        opacity:0;
+      }
+    }
+
+    /* Buttons */
+
+    .buttons{
+      margin-top:50px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 34px;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:.4s;
+    }
+
+    .next-btn{
+      background:linear-gradient(45deg,#ff4d8d,#ff80ab);
+      color:white;
+      box-shadow:0 0 25px rgba(255,77,141,.5);
+    }
+
+    .next-btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 35px rgba(255,77,141,.9);
+    }
+
+    .reveal-btn{
+      background:rgba(255,255,255,.08);
+      color:#ffd5e6;
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .reveal-btn:hover{
+      background:rgba(255,255,255,.15);
+      transform:translateY(-2px);
+    }
+
+    /* Hidden message */
+
+    .hidden-message{
+      margin-top:35px;
+      text-align:center;
+      color:#ffc4db;
+      opacity:0;
+      transform:translateY(20px);
+      transition:1s;
+      font-size:1.05rem;
+    }
+
+    .hidden-message.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      .letter-box{
+        padding:35px 25px;
+      }
+
+      .title{
+        font-size:3.2rem;
+      }
+
+      .letter{
+        font-size:1rem;
+        line-height:1.9rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+
+  <script>
+    for(let i=0;i<35;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+      heart.innerHTML='❤';
+
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(Math.random()*22+10)+'px';
+      heart.style.animationDuration=(Math.random()*10+6)+'s';
+      heart.style.opacity=Math.random();
+
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Main Letter -->
+
+  <div class="letter-box">
+
+    <div class="title">
+      A Letter For You ❤️
+    </div>
+
+    <div class="letter" id="typed-text"></div>
+    <span class="cursor"></span>
+
+    <div class="buttons">
+
+      <button class="btn reveal-btn" onclick="showSecret()">
+        Click if you miss me 🌙
+      </button>
+
+      <button class="btn next-btn" onclick="nextPage()">
+        Continue ❤️
+      </button>
+
+    </div>
+
+    <div class="hidden-message" id="secret">
+      honestly... even while making this website,<br>
+      i kept smiling like an idiot thinking about you.
+    </div>
+
+  </div>
+
+  <script>
+
+    const text = `Hey love,
+
+I don’t even know how to explain what you’ve become to me anymore.
+
+Somehow you entered my life so normally...
+and then slowly became the first thing I think about in the morning
+and the last thing on my mind before sleeping.
+
+You make ordinary moments feel important.
+
+A random text from you can fix my mood.
+Your voice calms me down more than it probably should.
+And your smile?
+Yeah... that thing is genuinely dangerous.
+
+I know I’m not perfect.
+I overthink.
+I get dramatic sometimes.
+I act annoying.
+But through all of that,
+loving you has been the easiest feeling I’ve ever known.
+
+And if someday you ever doubt how much you matter to me...
+
+just remember:
+
+someone literally sat down
+and built an entire universe on a website
+just to make you smile.
+
+— Yours ❤️`;
+
+    let i = 0;
+
+    function typeWriter(){
+
+      if(i < text.length){
+
+        document.getElementById("typed-text").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,35);
+      }
+
+    }
+
+    typeWriter();
+
+    function showSecret(){
+
+      document.getElementById("secret").classList.add("show");
+
+    }
+
+    function nextPage(){
+
+      window.location.href = "./whyilikeu.html";
+
+    }
+
+  </script>
+
+</body>
+</html>
